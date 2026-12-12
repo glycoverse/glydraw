@@ -224,19 +224,9 @@ test_that("export_cartoons removes duplicates for glyrepr_structure input", {
   expect_length(files, 2)
 })
 
-test_that("export_cartoons does not support glyexp experiment input", {
-  exp <- structure(list(), class = "glyexp_experiment")
-  temp_dir <- tempfile()
-  on.exit(unlink(temp_dir, recursive = TRUE), add = TRUE)
-  fs::dir_create(temp_dir)
-
-  expect_null(getS3method(
-    "export_cartoons",
-    "glyexp_experiment",
-    optional = TRUE
-  ))
+test_that("export_cartoons rejects unsupported list inputs", {
   expect_error(
-    export_cartoons(exp, temp_dir),
+    export_cartoons(list("Man(a1-"), tempfile()),
     "no applicable method"
   )
 })
