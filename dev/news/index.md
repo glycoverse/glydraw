@@ -4,6 +4,8 @@
 
 ## glydraw 0.10.0
 
+CRAN release: 2026-11-14
+
 ### Breaking changes
 
 - Cartoon drawing, printing, saving, and export functions now error on
